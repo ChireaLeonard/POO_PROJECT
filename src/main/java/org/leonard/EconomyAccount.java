@@ -109,6 +109,14 @@ public class EconomyAccount extends BankAccount {
         return this.maxWithdrawalsPerMonth;
     }
 
+    public int getMaximumDuration() {
+        return MAXIMUM_DURATION;
+    }
+
+    public int getMinimumDuration() {
+        return MINIMUM_DURATION;
+    }
+
     public void setMaxWithdrawalsPerMonth(int count) {
         if (count < MINIMUM_WITHDRAWALS) throw new IllegalArgumentException("Too few withdrawals!");
         this.maxWithdrawalsPerMonth = count;
