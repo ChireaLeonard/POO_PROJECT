@@ -48,8 +48,8 @@ public class CreditCard extends BankCard{
 
     @Override
     public String toString() {
-        return "CreditCard{" +
-                "maximumFunds=" + maximumFunds +
-                "} " + super.toString();
+        return  super.toString() +
+                "CreditCard: " + "\n" +
+                "maximumFunds= " + maximumFunds + "\n";
     }
 }

@@ -53,6 +53,13 @@ public class DebitCard extends BankCard {
             return false;
     }
 
+    // Sets card limit to 100 if the main currency is the euro
+    public void setLimit()
+    {
+        if (getMainCurrency() == Currency.EUR)
+            setCardLimit(100);
+    }
+
     @Override
     public boolean cardLimitReached(double sum) {
         if (sum >= cardLimit)
@@ -66,10 +73,10 @@ public class DebitCard extends BankCard {
 
     @Override
     public String toString() {
-        return "Debit Card{" +
-                "Swift Code='" + swiftCode + '\'' +
-                ", Currency='" + mainCurrency + '\'' +
-                ", Card Limit=" + cardLimit +
-                "} " + super.toString();
+        return  super.toString() +
+                "Debit Card: " + "\n" +
+                "Swift Code= " + swiftCode + "\n" +
+                "Currency= " + mainCurrency + "\n" +
+                "Card Limit= " + cardLimit + "\n";
     }
 }
