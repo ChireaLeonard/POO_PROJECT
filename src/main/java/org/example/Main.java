@@ -1,10 +1,22 @@
 package org.example;
 
 import org.george.Functions_Interface;
+import org.eduard.Testing_Interface;
 
-public class Main {
+import org.leonard.TenExamples;
+import org.card.CardTest;
 
-    public static void main(String[] args) {
+public class Main
+{
+    public static void main(String[] args)
+    {
+        TenExamples.loadExamples();
+        System.out.println("\n\n");
+        Testing_Interface.testing();
+        System.out.println("\n\n");
         Functions_Interface.testing();
+        System.out.println("\n\n");
+        CardTest.test();
     }
 }
+
