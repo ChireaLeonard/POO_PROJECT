@@ -22,14 +22,6 @@ public class CashPayment extends Payment {
         this.exactAmount = exactAmount;
     }
 
-    public CashPayment(double amount, String beneficiary, Currency currency, double amountReceived) {
-        this(amount, beneficiary, currency, "", "", "", false, amountReceived, "", "", false);
-    }
-
-    public CashPayment(double amount, String beneficiary, double amountReceived) {
-        this(amount, beneficiary, Currency.EUR, amountReceived);
-    }
-
     public CashPayment(CashPayment other) {
         super(other);
         this.amountReceived = other.amountReceived;
@@ -79,7 +71,7 @@ public class CashPayment extends Payment {
 
     @Override
     public boolean validate() {
-        if (getAmount() <= 0 || amountReceived < getAmount()) {
+        if (!super.validate() || amountReceived < getAmount()) {
             return false;
         }
         if (exactAmount) {
@@ -95,7 +87,7 @@ public class CashPayment extends Payment {
 
     @Override
     public String toString() {
-        return "CashPayment{" + super.toString()
+        return "CashPayment{" + attributes()
                 + ", received=" + String.format("%.2f", amountReceived)
                 + ", cashier=" + cashierName
                 + ", receipt=" + receiptNumber

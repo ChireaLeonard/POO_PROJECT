@@ -2,7 +2,7 @@ package org.payment;
 
 import org.leonard.Currency;
 
-public abstract class Payment implements PaymentOperations {
+public class Payment implements PaymentOperations {
     private double amount;
     private String beneficiary;
     private Currency currency;
@@ -24,14 +24,6 @@ public abstract class Payment implements PaymentOperations {
         this.description = description;
         this.paymentDate = paymentDate;
         this.completed = completed;
-    }
-
-    public Payment(double amount, String beneficiary, Currency currency) {
-        this(amount, beneficiary, currency, "", "", "", false);
-    }
-
-    public Payment(double amount, String beneficiary) {
-        this(amount, beneficiary, Currency.EUR);
     }
 
     public Payment(Payment other) {
@@ -96,13 +88,16 @@ public abstract class Payment implements PaymentOperations {
     }
 
     @Override
-    public abstract boolean validate();
+    public boolean validate() {
+        return amount > 0 && beneficiary != null && !beneficiary.isEmpty();
+    }
 
     @Override
-    public abstract double calculateTotal();
+    public double calculateTotal() {
+        return amount;
+    }
 
-    @Override
-    public String toString() {
+    protected String attributes() {
         return "paymentId=" + paymentId
                 + ", beneficiary=" + beneficiary
                 + ", description=" + description
@@ -110,5 +105,10 @@ public abstract class Payment implements PaymentOperations {
                 + ", amount=" + String.format("%.2f", amount)
                 + " " + currency
                 + ", completed=" + completed;
+    }
+
+    @Override
+    public String toString() {
+        return "Payment{" + attributes() + "}";
     }
 }

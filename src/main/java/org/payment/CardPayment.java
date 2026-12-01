@@ -75,7 +75,7 @@ public class CardPayment extends Payment {
 
     @Override
     public boolean validate() {
-        if (getAmount() <= 0 || card == null || installments < 1) {
+        if (!super.validate() || card == null || installments < 1) {
             return false;
         }
         if (!isValidCardNumber(card.getCardNumber())) {
@@ -112,7 +112,7 @@ public class CardPayment extends Payment {
     @Override
     public String toString() {
         String holder = card == null ? "Unknown" : card.getCardHolder();
-        return "CardPayment{" + super.toString()
+        return "CardPayment{" + attributes()
                 + ", holder=" + holder
                 + ", authorizationCode=" + authorizationCode
                 + ", installments=" + installments
