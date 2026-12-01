@@ -58,8 +58,17 @@ public class Testing_Interface
             System.out.println(a.toString());
         }
 
-        ArrayList<SalaryAccount> vect = new ArrayList<>();
+    }
 
-        vect.add(new SalaryAccount("RO", "Name: ", 1000, 4000*1.02, 200, 5.0, "Company ", 10));
+    public static void filterAccounts(ArrayList<BankAccount> list, double minimumBalance, Currency currentCurrency)
+    {
+        for (BankAccount c : list)
+            if (c.getBalance() >= minimumBalance)
+            {
+                if (c instanceof DepositAccount)
+                    System.out.println("Found an eligible Deposit Account: "+ c.getBeneficiaryName());
+                else if (c instanceof SalaryAccount)
+                    System.out.println("Found an eligible Salary Account: "+ c.getBeneficiaryName());
+            }
     }
 }
