@@ -68,14 +68,13 @@ public class BankCard implements IOperations {
 
     @Override
     public String toString() {
-        return "BankCard{" +
-                "Card Number='" + cardNumber + '\'' +
-                ", Card Holder='" + cardHolder + '\'' +
-                ", Expiration Month=" + expirationMonth +
-                ", Expiration Year=" + expirationYear +
-                ", Verification Code='" + verificationCode + '\'' +
-                ", Funds=" + funds +
-                ", Card Blocked=" + cardBlocked +
-                '}';
+        return "Bank Card: " + "\n" +
+                "Card Number= " + cardNumber + "\n" +
+                "Card Holder= '" + cardHolder + "'\n" +
+                "Expiration Month= " + expirationMonth + "\n" +
+                "Expiration Year= " + expirationYear + "\n" +
+                "Verification Code=  " + verificationCode + "\n" +
+                "Funds= " + funds + "\n" +
+                "Card Blocked= " + cardBlocked + "\n";
     }
 }
