@@ -3,6 +3,7 @@ package org.eduard;
 import org.leonard.BankAccount;
 import org.leonard.Currency;
 
+import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 
 public class Testing_Interface
@@ -58,6 +59,11 @@ public class Testing_Interface
             System.out.println(a.toString());
         }
 
+
+        ///------------------------------------------------------------------------------------------------------------
+
+
+        //About to add the implementation of both exercises here... Tuesday
     }
 
     public static void filterAccounts(ArrayList<BankAccount> list, double minimumBalance, Currency currentCurrency)
