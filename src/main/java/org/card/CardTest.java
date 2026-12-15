@@ -1,10 +1,14 @@
 package org.card;
 
 import java.util.ArrayList;
+import java.util.Objects;
+import java.util.Scanner;
+
 import org.leonard.Currency;
+import org.card.CardUserInterface;
 
 public class CardTest {
-    public static void test()
+    public static void Test()
     {
         // Debit Card
         ArrayList<DebitCard> debitCards = new ArrayList<>();
@@ -31,7 +35,21 @@ public class CardTest {
         creditCards.add(new CreditCard("4281207548172215", "Lucian Oprea", 1, 2031, "756", 31000.00, false, 40000.0));
         creditCards.add(new CreditCard("5519554041892539", "Cătălina Vasilescu", 8, 2028, "089", 1200.00, false, 6000.0));
 
-        System.out.println("----- Debit Cards ------");
+        // Show cards with the expiration year being under 2028
+        System.out.println("Debit cards and credit cards with the expiration date under 2028: ");
+        for (DebitCard d : debitCards)
+        {
+            if (d.getExpirationYear() < 2028)
+                System.out.println(d);
+        }
+        for (CreditCard c : creditCards)
+        {
+            if (c.getExpirationYear() < 2028)
+                System.out.println(c);
+        }
+
+        // Normal show
+        System.out.println("\n----- Debit Cards ------");
         for (DebitCard d : debitCards)
         {
             System.out.println(d);
@@ -41,6 +59,55 @@ public class CardTest {
         {
             System.out.println(c);
         }
-        System.out.println("\n");
+        System.out.println(" ");
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("----- Debit card -----");
+        System.out.println("Input the currency you need to search for:");
+        String currency = scanner.nextLine();
+        System.out.println("Input the minimum card limit:");
+        double minCardLim = scanner.nextDouble();
+        checkDebitCards(debitCards,currency,minCardLim);
+        System.out.println("----- Credit card -----");
+        System.out.println("Input maximum funds:");
+        double maxFunds = scanner.nextDouble();
+        System.out.println("Input funds left:");
+        double fundsLeft = scanner.nextDouble();
+        checkCreditCards(creditCards,maxFunds,fundsLeft);
+
+        CardUserInterface.OpenInterface(debitCards,creditCards);
     }
+
+    public static void checkDebitCards(ArrayList<DebitCard> list, String currency, double minCardLimit)
+    {
+        int count = 0;
+        System.out.println("Debit Cards with the following specifications:");
+        for (DebitCard d : list)
+        {
+            if (d.getCardLimit() >= minCardLimit && Objects.equals(d.getMainCurrency().toString(), currency))
+            {
+                count++;
+                System.out.print(d + "\n");
+            }
+        }
+        if (count == 0)
+            System.out.println("No cards were found");
+    }
+
+    public static void checkCreditCards(ArrayList<CreditCard> list, double maximumFunds, double fundsLeft)
+    {
+        int count = 0;
+        System.out.println("Credit Cards with the following specifications:");
+        for (CreditCard c : list)
+        {
+            if (c.getMaximumFunds() <= maximumFunds && fundsLeft >= c.getFunds())
+            {
+                count++;
+                System.out.print(c + "\n");
+            }
+        }
+        if (count == 0)
+            System.out.println("No cards were found");
+    }
+
 }

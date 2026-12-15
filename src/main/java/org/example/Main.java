@@ -17,6 +17,6 @@ public class Main
         System.out.println("\n\n");
         Functions_Interface.testing();
         System.out.println("\n\n");
-        CardTest.test();
+        CardTest.Test();
     }
 }
