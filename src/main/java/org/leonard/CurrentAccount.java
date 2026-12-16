@@ -4,11 +4,19 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class CurrentAccount extends BankAccount {
+    //=====================================================================================================
+    // CURRENT ACCOUNT FIELDS
+    //=====================================================================================================
+
     private static final double DEFAULT_BALANCE = 0.0;
     private static final int LOAN_LIMIT = 850;
     private static final int MIN_SCORE = 300;
     private static final int MAX_SCORE = 850;
     private int creditScore = 350;
+
+    //=====================================================================================================
+    // CONSTRUCTORS: EMPTY | EXPLICIT | COPY CONSTRUCTOR
+    //=====================================================================================================
 
     //CONSTRUCTOR IMPLICIT
     public CurrentAccount() {
@@ -41,13 +49,40 @@ public class CurrentAccount extends BankAccount {
         this.creditScore = other.creditScore;
     }
 
+    //=====================================================================================================
+    // GETTERS | SETTERS
+    //=====================================================================================================
+
     boolean getLoanState() {
         return this.getBalance() < 0;
     }
 
+    public int getCreditScore() {
+        return this.creditScore;
+    }
+
+    @Override
+    public void setBalance(double balance) {
+        if (balance < -creditScoreToLoanLimit()) throw new IllegalArgumentException("Balance is below loan limit");
+        super.setBalance(balance);
+    }
+
+    //=====================================================================================================
+    // HELPER METHODS
+    //=====================================================================================================
+
     double creditScoreToLoanLimit() {
         return LOAN_LIMIT + this.creditScore/2.0;
     }
+
+    @Override
+    protected String extraDetails() {
+        return "\nCREDIT SCORE:" + this.creditScore;
+    }
+
+    //=====================================================================================================
+    // BANK OPERATIONS
+    //=====================================================================================================
 
     @Override
     public void withdraw(double sum) {
@@ -67,23 +102,12 @@ public class CurrentAccount extends BankAccount {
         if (creditScore < MAX_SCORE) creditScore = creditScore + 10;
     }
 
-    @Override
-    public void setBalance(double balance) {
-        if (balance < -creditScoreToLoanLimit()) throw new IllegalArgumentException("Balance is below loan limit");
-        super.setBalance(balance);
-    }
-
-    @Override
-    protected String extraDetails() {
-        return "\nCREDIT SCORE:" + this.creditScore;
-    }
+    //=====================================================================================================
+    // DISPLAY METHODS
+    //=====================================================================================================
 
     @Override
     public void displayInterest() {
         System.out.println("Only an Economy Account generates Interest\n");
-    }
-
-    public int getCreditScore() {
-        return creditScore;
     }
 }

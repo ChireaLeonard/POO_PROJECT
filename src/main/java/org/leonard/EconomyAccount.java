@@ -4,6 +4,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class EconomyAccount extends BankAccount {
+    //=====================================================================================================
+    // ECONOMY ACCOUNT OPERATIONS
+    //=====================================================================================================
+
     //CONSTANTA PENTRU MINIM LA CONT ECONOMII
     private static final double MINIMUM_BALANCE = 100.0;
     private static final double INTEREST_COEFFICIENT = 0.06;
@@ -14,6 +18,10 @@ public class EconomyAccount extends BankAccount {
     private int maxWithdrawalsPerMonth;
     private int depositDurationMonths;
     private int withdrawalsThisMonth = 0;
+
+    //=====================================================================================================
+    // CONSTRUCTORS: EMPTY | EXPLICIT | COPY CONSTRUCTOR
+    //=====================================================================================================
 
     //CONSTRUCTOR IMPLICIT
     public EconomyAccount() {
@@ -61,6 +69,10 @@ public class EconomyAccount extends BankAccount {
         this.withdrawalsThisMonth = other.withdrawalsThisMonth;
     }
 
+    //=====================================================================================================
+    // HELPER METHODS
+    //=====================================================================================================
+
     private static int maxWithdrawal(double balance) {
         return Math.max((int)balance/100,MINIMUM_WITHDRAWALS);
     }
@@ -68,6 +80,14 @@ public class EconomyAccount extends BankAccount {
     private static int depositDurationDetermination(double balance) {
         return balance > 1000 ? MINIMUM_DURATION : MAXIMUM_DURATION;
     }
+
+    public void resetMonthlyWithdrawalCount() {
+        this.withdrawalsThisMonth = 0;
+    }
+
+    //=====================================================================================================
+    // BANK OPERATIONS
+    //=====================================================================================================
 
     @Override
     public void withdraw(double sum) {
@@ -86,14 +106,14 @@ public class EconomyAccount extends BankAccount {
         recordTransaction("DEPOSIT" + sum);
     }
 
+    //=====================================================================================================
+    // GETTERS | SETTERS
+    //=====================================================================================================
+
     @Override
     public void setBalance(double balance) {
         if (balance < MINIMUM_BALANCE) throw new IllegalArgumentException("Insufficient funds");
         super.setBalance(balance);
-    }
-
-    public void resetMonthlyWithdrawalCount() {
-        this.withdrawalsThisMonth = 0;
     }
 
     public int getMonthlyTransactionsCount() {
@@ -134,6 +154,10 @@ public class EconomyAccount extends BankAccount {
     public double annualInterest() {
         return getBalance() * INTEREST_COEFFICIENT;
     }
+
+    //=====================================================================================================
+    // DISPLAY METHODS
+    //=====================================================================================================
 
     @Override
     public void displayInterest() {

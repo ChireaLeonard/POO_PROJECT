@@ -4,6 +4,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public abstract class BankAccount implements BankOperations {
+    //=====================================================================================================
+    // BANK ACCOUNT FIELDS
+    //=====================================================================================================
+
     private String iban;
     private double balance;
     private String beneficiaryName;
@@ -11,6 +15,10 @@ public abstract class BankAccount implements BankOperations {
     private ArrayList<String> transactions;
     private LocalDate openingDate;
     private boolean isActive;
+
+    //=====================================================================================================
+    // CONSTRUCTORS: EMPTY | EXPLICIT | COPY CONSTRUCTOR
+    //=====================================================================================================
 
     //CONSTRUCTOR IMPLICIT
     protected BankAccount() {
@@ -58,10 +66,22 @@ public abstract class BankAccount implements BankOperations {
         this.isActive = bank.isActive;
     }
 
+    //=====================================================================================================
+    // HELPER METHODS
+    //=====================================================================================================
+
     //Final pentru a nu mai putea fi suprascrisa
     protected final void validateAmount(double sum) {
         if (sum<=0) throw new IllegalArgumentException("Sum must be positive");
     }
+
+    public void displayInterest() {
+        return;
+    };
+
+    //=====================================================================================================
+    // SETTERS | GETTERS
+    //=====================================================================================================
 
     protected void recordTransaction(String description) {
         transactions.add(description);
@@ -125,9 +145,9 @@ public abstract class BankAccount implements BankOperations {
         this.isActive = isActive;
     }
 
-    public void displayInterest() {
-        return;
-    };
+    //=====================================================================================================
+    // TOSTRING | DISPLAY METHODS
+    //=====================================================================================================
 
     private String transactionsToString() {
         if (this.transactions.isEmpty()) {
