@@ -62,8 +62,41 @@ public class Testing_Interface
 
         ///------------------------------------------------------------------------------------------------------------
 
+        //Sorry to anyone for the late hour
+        ArrayList<SalaryAccount> salaryAccounts = ManageFiles.readFromFile("salaries.dat"); //This file can be changed
+        ArrayList<DepositAccount> depositAccounts = ManageFiles.readFromFile("deposits.dat");
 
-        //About to add the implementation of both exercises here... Tuesday
+        if (salaryAccounts.isEmpty() )
+        {
+            for (int i = 1; i <= 10; i++)
+                salaryAccounts.add(new SalaryAccount("RO00SAL"+i,"Employee: "+i,1500*i,
+                        3000+i*200,500,5.0,
+                        (i%2==0 ? "Bitdef" : "UiPath"),15) {
+                    @Override
+                    public void withdraw(double sum) {/**/}
+
+                    @Override
+                    public void deposit(double sum) {/**/}
+                });
+        }
+
+        if (depositAccounts.isEmpty() )
+        {
+            for (int i = 1; i <= 10; i++)
+                depositAccounts.add(new DepositAccount("RO00DE"+i,"Employee: "+i,5000*i,
+                        5000*i,4.5,12,1.0,Currency.EUR) {
+                    @Override
+                    public void withdraw(double sum) {/**/}
+
+                    @Override
+                    public void deposit(double sum) {/**/}
+                });
+        }
+
+        SwingUtilities.invokeLater( () -> {
+            MainWindow window = new MainWindow(salaryAccounts, depositAccounts);
+            window.setVisible(true);
+        });
     }
 
     public static void filterAccounts(ArrayList<BankAccount> list, double minimumBalance, Currency currentCurrency)

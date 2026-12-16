@@ -2,12 +2,12 @@ package org.leonard;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.io.Serializable;    //I thought of adding this, so I could finish ex6
+//=====================================================================================================
+// BANK ACCOUNT FIELDS
+//=====================================================================================================
 
-public abstract class BankAccount implements BankOperations {
-    //=====================================================================================================
-    // BANK ACCOUNT FIELDS
-    //=====================================================================================================
-
+public abstract class BankAccount implements BankOperations, Serializable {
     private String iban;
     private double balance;
     private String beneficiaryName;
@@ -15,6 +15,8 @@ public abstract class BankAccount implements BankOperations {
     private ArrayList<String> transactions;
     private LocalDate openingDate;
     private boolean isActive;
+
+    private static final long uidVersionSeries = 1L;
 
     //=====================================================================================================
     // CONSTRUCTORS: EMPTY | EXPLICIT | COPY CONSTRUCTOR
